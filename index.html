@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netfliz - Unlimited Movies, Shows, and More</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.45), rgba(0,0,0,.85)),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 8px solid #222;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e50914;
+      letter-spacing: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-red {
+      background: #e50914;
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: rgba(20,20,20,.75);
+      color: #fff;
+      border: 1px solid #666;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: calc(100vh - 90px);
+      max-width: 850px;
+      margin: auto;
+      padding: 40px 0 80px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      max-width: 800px;
+      margin-bottom: 16px;
+    }
+
+    .hero-content h3 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 700px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .email-form input {
+      flex: 1;
+      min-width: 260px;
+      padding: 18px 16px;
+      font-size: 1rem;
+      border: 1px solid #777;
+      border-radius: 4px;
+      background: rgba(20,20,20,.8);
+      color: white;
+    }
+
+    .email-form button {
+      padding: 18px 28px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    .section {
+      padding: 70px 0;
+      border-bottom: 8px solid #222;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .section-text h2 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .section-text p {
+      font-size: 1.35rem;
+      color: #ddd;
+    }
+
+    .tv-box, .mobile-box, .kids-box {
+      background: linear-gradient(135deg, #111, #1b1b1b);
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 30px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #bbb;
+      font-size: 1.2rem;
+    }
+
+    .trending {
+      padding: 60px 0;
+      border-bottom: 8px solid #222;
+    }
+
+    .trending h2,
+    .faq h2 {
+      font-size: 2.4rem;
+      margin-bottom: 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      height: 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.1)),
+                  url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      transition: transform .25s ease;
+    }
+
+    .card:nth-child(2) {
+      background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.1)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+    }
+
+    .card:nth-child(3) {
+      background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.1)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+    }
+
+    .card:nth-child(4) {
+      background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.1)), url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+    }
+
+    .card:nth-child(5) {
+      background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.1)), url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+    }
+
+    .card:hover {
+      transform: scale(1.04);
+    }
+
+    .rank {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0,0,0,.7);
+    }
+
+    .faq {
+      padding: 70px 0;
+      text-align: center;
+      border-bottom: 8px solid #222;
+    }
+
+    .faq-list {
+      max-width: 850px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+
+    details {
+      background: #2d2d2d;
+      margin-bottom: 10px;
+      padding: 20px;
+      font-size: 1.4rem;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 16px;
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    footer {
+      padding: 50px 0 70px;
+      color: #aaa;
+    }
+
+    .footer-grid {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .footer-grid a {
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+
+    .footer-brand {
+      margin-top: 28px;
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-content h3 {
+        font-size: 1.2rem;
+      }
+
+      .section-text h2 {
+        font-size: 2.2rem;
+      }
+
+      .section-text p,
+      details {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 1.7rem;
+      }
+
+      .email-form button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav>
+        <div class="logo">NETFLIZ</div>
+        <div class="nav-right">
+          <button class="btn btn-dark">English</button>
+          <button class="btn btn-red">Sign In</button>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <h1>Unlimited movies, TV shows, and more</h1>
+        <h3>Watch anywhere. Cancel anytime.</h3>
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="email-form">
+          <input type="email" placeholder="Email address" required />
+          <button type="submit" class="btn btn-red">Get Started &gt;</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <section class="trending">
+    <div class="container">
+      <h2>Trending Now</h2>
+      <div class="cards">
+        <div class="card"><span class="rank">1</span><strong>Shadow City</strong></div>
+        <div class="card"><span class="rank">2</span><strong>Last Signal</strong></div>
+        <div class="card"><span class="rank">3</span><strong>Broken Crown</strong></div>
+        <div class="card"><span class="rank">4</span><strong>Dark Horizon</strong></div>
+        <div class="card"><span class="rank">5</span><strong>Red Moon</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-grid">
+      <div class="section-text">
+        <h2>Enjoy on your TV</h2>
+        <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+      </div>
+      <div class="tv-box">Big-screen streaming experience for your whole family</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-grid">
+      <div class="mobile-box">Download your shows and watch offline anytime</div>
+      <div class="section-text">
+        <h2>Download your shows to watch offline</h2>
+        <p>Save your favorites easily and always have something to watch wherever you go.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-grid">
+      <div class="section-text">
+        <h2>Watch everywhere</h2>
+        <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+      </div>
+      <div class="tv-box">One account. Every screen. Endless entertainment.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-grid">
+      <div class="kids-box">Create a fun, safe, and colorful space for kids</div>
+      <div class="section-text">
+        <h2>Create profiles for kids</h2>
+        <p>Send kids on adventures with their favorite characters in a space made just for them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What is Netfliz?</summary>
+          <p>Netfliz is a demo streaming landing page inspired by modern entertainment websites, built with pure HTML and CSS.</p>
+        </details>
+        <details>
+          <summary>How much does Netfliz cost?</summary>
+          <p>This sample page does not include real pricing, but you can add your own plans and billing sections easily.</p>
+        </details>
+        <details>
+          <summary>Where can I watch?</summary>
+          <p>You can customize this section to mention mobile, tablet, desktop, and smart TV access.</p>
+        </details>
+        <details>
+          <summary>Can kids use Netfliz?</summary>
+          <p>Yes, you can create a kids section with profile controls, safe categories, and family-friendly content.</p>
+        </details>
+      </div>
+
+      <p style="margin-bottom:20px; font-size:1.1rem;">Ready to watch? Enter your email to create or restart your membership.</p>
+      <form class="email-form" style="margin:auto;">
+        <input type="email" placeholder="Email address" required />
+        <button type="submit" class="btn btn-red">Get Started &gt;</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Questions? Contact us.</p>
+      <div class="footer-grid">
+        <a href="#">FAQ</a>
+        <a href="#">Help Center</a>
+        <a href="#">Account</a>
+        <a href="#">Media Center</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Jobs</a>
+        <a href="#">Ways to Watch</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-brand">Netfliz © 2026</div>
+    </div>
+  </footer>
+</body>
+</html>
